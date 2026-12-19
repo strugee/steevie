@@ -2,12 +2,12 @@
 # TODO firewalld service
 # TODO fix input/output handling in the systemd service, it is BROKEN currently (I think)
 
-{% set version = 'v104.6' %}
+{% set version = 'v160.8' %}
 
 /opt/mindustry/mindustry-{{ version }}.jar:
   file.managed:
     - source: https://github.com/Anuken/Mindustry/releases/download/{{ version }}/server-release.jar
-    - source_hash: sha512=d97f82cc6fb84632fa447779ac47252f820071b216dbd460a493c80f246de512883f60e4536279315e0800098dd7be7df5870d35f9d1aa2d22137d84fe199c3a
+    - source_hash: sha512=e643317ae9399882c58692d62fa4ec24db91f5780dc8f2ce266f337fee39d1d7186e7f186cbda27d63dfa9e14d57c9d30b9bdb57ecee73e033b0453d803c6b40
     - makedirs: True
 
 /opt/mindustry/config:
@@ -26,7 +26,7 @@ mindustry:
     - home: /opt/mindustry
     - createhome: False
     - shell: /sbin/nologin
-    - gid_from_name: True
+    - gid: mindustry
     - system: True
     - require:
       - group: mindustry
